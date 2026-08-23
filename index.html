@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I Hate You All</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #030303;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f2f2f2;
+    cursor: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #161616 0%,
+            #070707 28%,
+            #020202 70%
+        );
+}
+
+/* Noise */
+.noise {
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    opacity: .065;
+    z-index: 5;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+
+    animation: noise .18s steps(2) infinite;
+}
+
+@keyframes noise {
+    0% {
+        transform: translate(0,0);
+    }
+
+    25% {
+        transform: translate(2%,-1%);
+    }
+
+    50% {
+        transform: translate(-1%,2%);
+    }
+
+    75% {
+        transform: translate(1%,1%);
+    }
+
+    100% {
+        transform: translate(-2%,-2%);
+    }
+}
+
+/* Dark vignette */
+.vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 38%,
+            rgba(0,0,0,.55) 100%
+        );
+}
+
+/* Scanlines */
+.scan {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: .09;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 3px,
+            #fff 4px
+        );
+}
+
+/* Main */
+.stage {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+}
+
+.message {
+    position: relative;
+    text-align: center;
+    letter-spacing: .12em;
+    user-select: none;
+}
+
+/* Main text */
+.main {
+    position: relative;
+
+    font-size: clamp(3.2rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: .9;
+
+    text-transform: uppercase;
+
+    opacity: 0;
+
+    transform: scale(.72);
+
+    filter: blur(18px);
+
+    animation:
+        reveal 1.8s cubic-bezier(.16,1,.3,1)
+        .8s forwards;
+}
+
+/* Glitch layers */
+.main::before,
+.main::after {
+    content: "I HATE YOU ALL 💋";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0;
+}
+
+.main::before {
+    color: #fff;
+
+    animation:
+        glitch1 3.5s steps(2,end)
+        2.6s infinite;
+}
+
+.main::after {
+    color: #777;
+
+    animation:
+        glitch2 2.7s steps(2,end)
+        2.6s infinite;
+}
+
+/* Reveal animation */
+@keyframes reveal {
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+}
+
+/* Glitch 1 */
+@keyframes glitch1 {
+
+    0%,
+    88%,
+    100% {
+        opacity: 0;
+        transform: none;
+        clip-path: none;
+    }
+
+    90% {
+        opacity: .7;
+
+        transform:
+            translate(-5px,1px);
+
+        clip-path:
+            inset(20% 0 55% 0);
+    }
+
+    92% {
+        opacity: .45;
+
+        transform:
+            translate(6px,-1px);
+
+        clip-path:
+            inset(60% 0 12% 0);
+    }
+
+    94% {
+        opacity: 0;
+    }
+}
+
+/* Glitch 2 */
+@keyframes glitch2 {
+
+    0%,
+    82%,
+    100% {
+        opacity: 0;
+        transform: none;
+    }
+
+    84% {
+        opacity: .5;
+
+        transform:
+            translate(4px,0);
+
+        clip-path:
+            inset(45% 0 30% 0);
+    }
+
+    86% {
+        opacity: .3;
+
+        transform:
+            translate(-7px,0);
+
+        clip-path:
+            inset(8% 0 72% 0);
+    }
+
+    88% {
+        opacity: 0;
+    }
+}
+
+/* Subtitle */
+.sub {
+    margin-top: 28px;
+
+    font-size: 10px;
+    letter-spacing: .45em;
+
+    color: #666;
+
+    opacity: 0;
+
+    animation:
+        sub .8s ease
+        2.4s forwards;
+}
+@keyframes sub {
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* Corner texts */
+.corner {
+    position: fixed;
+
+    color: #333;
+
+    font-size: 9px;
+    letter-spacing: .25em;
+
+    z-index: 6;
+}
+
+.tl {
+    top: 22px;
+    left: 24px;
+}
+
+.br {
+    bottom: 22px;
+    right: 24px;
+}
+
+/* Cursor */
+.cursor {
+    position: fixed;
+
+    width: 9px;
+    height: 9px;
+
+    border: 1px solid #aaa;
+    border-radius: 50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    pointer-events: none;
+
+    z-index: 10;
+
+    transition:
+        width .2s,
+        height .2s;
+}
+
+/* Flash */
+.flash {
+    position: fixed;
+    inset: 0;
+
+    background: #fff;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+body.boom .flash {
+    animation:
+        flash .18s linear;
+}
+
+body.boom .main {
+    animation:
+        boom .5s ease;
+}
+
+@keyframes flash {
+
+    50% {
+        opacity: .12;
+    }
+
+}
+
+/* Click shake */
+@keyframes boom {
+
+    20% {
+        transform:
+            translateX(-8px)
+            skewX(-4deg);
+    }
+
+    40% {
+        transform:
+            translateX(8px)
+            skewX(4deg);
+    }
+
+    100% {
+        transform: none;
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .main {
+        font-size:
+            clamp(2.5rem,14vw,5rem);
+    }
+
+    .sub {
+        letter-spacing: .25em;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="stage">
+
+    <div class="message">
+
+        <div class="main">
+            I HATE YOU ALL 💋
+        </div>
+
+        <div class="sub">
+            NO HARD FEELINGS
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Effects -->
+
+<div class="noise"></div>
+
+<div class="scan"></div>
+
+<div class="vignette"></div>
+
+
+<!-- Corner text -->
+
+<div class="corner tl">
+    404 / FEELINGS NOT FOUND
+</div>
+
+<div class="corner br">
+    CLICK ANYWHERE
+</div>
+
+
+<!-- Cursor -->
+
+<div class="cursor"></div>
+
+<div class="flash"></div>
+
+
+<script>
+
+/* Custom cursor */
+
+const cursor =
+    document.querySelector(".cursor");
+
+document.addEventListener(
+    "mousemove",
+    (e) => {
+
+        cursor.style.left =
+            e.clientX + "px";
+
+        cursor.style.top =
+            e.clientY + "px";
+
+    }
+);
+
+
+/* Click effect */
+
+document.addEventListener(
+    "mousedown",
+    () => {
+
+        document.body.classList.remove(
+            "boom"
+        );
+
+        void document.body.offsetWidth;
+
+        document.body.classList.add(
+            "boom"
+        );
+
+    }
+);
+
+
+/* Random tiny glitch */
+
+setInterval(() => {
+
+    if (Math.random() < .22) {
+
+        const text =
+            document.querySelector(".main");
+
+        text.style.transform =
+            translate(
+                ${(Math.random()-.5)*3}px,
+                ${(Math.random()-.5)*2}px
+            );
+
+        setTimeout(() => {
+
+            text.style.transform = "";
+
+        }, 90);
+
+    }
+
+}, 900);
+
+</script>
+
+</body>
+</html>
